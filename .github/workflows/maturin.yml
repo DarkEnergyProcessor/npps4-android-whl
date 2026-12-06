@@ -15,6 +15,11 @@ on:
         description: Git ref (tag/branch)
         required: false
         type: string
+      project_dir:
+        description: maturin project directory relative to the repository root
+        required: false
+        type: string
+        default: '.'
       python_version:
         description: Python version
         required: false
@@ -91,7 +96,7 @@ jobs:
         path: library
 
     - name: Build
-      working-directory: library
+      working-directory: library/${{ inputs.project_dir }}
       env:
         CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS: -L${{ github.workspace }}/py/prefix/lib -Clink-arg=-Wl,-z,max-page-size=16384
         CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS: -L${{ github.workspace }}/py/prefix/lib -Clink-arg=-Wl,-z,max-page-size=16384
@@ -104,7 +109,7 @@ jobs:
       run: |
         set -e
         unset RUSTFLAGS
-        uvx --python 3.14 maturin build --verbose --release --target ${{ matrix.triplet }} --auditwheel skip -i python${{ inputs.python_version }}
+        uvx --python 3.14 maturin build --verbose --release --target ${{ matrix.triplet }} --auditwheel skip -i python${{ inputs.python_version }} --out "$GITHUB_WORKSPACE/library/target/wheels"
 
       # maturin 1.11.0 hopefully doesn't need this anymore
     - name: Fix Wheel Names

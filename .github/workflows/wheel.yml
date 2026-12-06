@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tagname:
+        type: string
         description: Release Tag Name (or empty to not do release)
         required: false
         default: ''
@@ -12,7 +13,8 @@ jobs:
     name: Build pydantic-core
     uses: ./.github/workflows/maturin.yml
     with:
-      repo: pydantic/pydantic-core
+      repo: pydantic/pydantic
+      project_dir: pydantic-core
       artifact: pydantic-core
 
   watchfiles:
