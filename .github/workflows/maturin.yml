@@ -68,12 +68,12 @@ jobs:
       run: echo "$ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/bin" >> $GITHUB_PATH
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v7
+      uses: astral-sh/setup-uv@v10.4.2
       with:
         ignore-empty-workdir: true
 
     - name: Setup Rust
-      uses: actions-rust-lang/setup-rust-toolchain@v1
+      uses: actions-rust-lang/setup-rust-toolchain@v2
 
     - name: Setup Rust Android Toolchain
       run: rustup target add ${{ matrix.triplet }}
@@ -88,7 +88,7 @@ jobs:
         (cd py && tar xzvf ../py.tar.gz)
 
     - name: Checkout Library
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
       with:
         repository: ${{ inputs.repo }}
         ref: ${{ steps.branch.outputs.branch }}
@@ -125,7 +125,7 @@ jobs:
             elif file.endswith("linux_x86_64.whl"):
                 os.rename(file, file.replace("linux_x86_64.whl", "android_24_x86_64.whl"))
     - name: Artifact
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ inputs.artifact }}-${{ matrix.triplet }}
         path: library/target/wheels/*.whl

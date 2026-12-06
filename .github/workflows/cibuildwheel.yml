@@ -57,12 +57,12 @@ jobs:
         echo "branch=$TARGET_TAG" >> $GITHUB_OUTPUT
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v7
+      uses: astral-sh/setup-uv@v10.4.2
       with:
         ignore-empty-workdir: true
 
     - name: Checkout Library
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
       with:
         repository: ${{ inputs.repo }}
         ref: ${{ steps.branch.outputs.branch }}
@@ -95,7 +95,7 @@ jobs:
       run: CIBW_BUILD=cp${PYVER//./}-* uvx --python 3.14 cibuildwheel --platform android --archs arm64_v8a,x86_64
 
     - name: Artifact
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ inputs.artifact }}
         path: library/wheelhouse/*.whl

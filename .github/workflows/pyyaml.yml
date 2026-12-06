@@ -25,19 +25,19 @@ jobs:
         echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v7
+      uses: astral-sh/setup-uv@v10.4.2
       with:
         ignore-empty-workdir: true
 
     - name: Checkout PyYAML
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
       with:
         repository: yaml/pyyaml
         ref: ${{ steps.release.outputs.tag }}
         path: library
 
     - name: Checkout libyaml
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
       with:
         repository: yaml/libyaml
         ref: 0.2.5
@@ -86,7 +86,7 @@ jobs:
         unzip -Z1 "${wheels[0]}" | grep -E '^yaml/_yaml.*\.so$'
 
     - name: Artifact
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: pyyaml-${{ matrix.arch }}
         path: library/wheelhouse/*.whl
